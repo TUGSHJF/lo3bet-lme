@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لعبة الكأس المائية - Water Cup Game</title>
+    <meta name="description" content="لعبة تفاعلية ممتعة للعب مع الأصدقاء - كلاعب يملأ كأسه أولاً يفوز!">
+    <meta name="keywords" content="لعبة, كأس, ماء, نرد, أصدقاء, أونلاين">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+</head>
+<body>
+    <!-- صفحة تسجيل الدخول -->
+    <div id="loginPage" class="page active">
+        <div class="container">
+            <div class="login-card">
+                <h1>🎮 مرحباً بك في لعبة الكأس المائية</h1>
+                <p>قم بإنشاء حساب للبدء في اللعب</p>
+                
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="username">اسم المستخدم:</label>
+                        <input type="text" id="username" required placeholder="أدخل اسمك">
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">إنشاء حساب والبدء</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- صفحة القائمة الرئيسية -->
+    <div id="mainPage" class="page">
+        <div class="container">
+            <header>
+                <h1>🎮 لعبة الكأس المائية</h1>
+                <div class="user-info">
+                    <span>مرحباً، <strong id="currentUser"></strong></span>
+                    <button id="logoutBtn" class="btn btn-secondary">تسجيل الخروج</button>
+                </div>
+            </header>
+
+            <div class="main-menu">
+                <div class="menu-card">
+                    <h2>🎯 إنشاء لعبة جديدة</h2>
+                    <p>أنشئ لعبة جديدة وادع أصدقاءك للانضمام</p>
+                    <button id="createGameBtn" class="btn btn-primary">إنشاء لعبة</button>
+                </div>
+
+                <div class="menu-card">
+                    <h2>🔍 الخوادم المتاحة</h2>
+                    <p>تصفح الألعاب المتاحة وانضم إليها</p>
+                    <button id="serversBtn" class="btn btn-primary">عرض الخوادم</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- صفحة إنشاء لعبة جديدة -->
+    <div id="createGamePage" class="page">
+        <div class="container">
+            <header>
+                <h1>🎯 إنشاء لعبة جديدة</h1>
+                <button id="backToMainBtn" class="btn btn-secondary">العودة</button>
+            </header>
+
+            <div class="create-game-form">
+                <div class="form-group">
+                    <label for="gameName">اسم اللعبة:</label>
+                    <input type="text" id="gameName" required placeholder="أدخل اسم اللعبة">
+                </div>
+                
+                <button id="createGameSubmitBtn" class="btn btn-primary">إنشاء اللعبة</button>
+            </div>
+
+            <div id="gameCreated" class="game-created hidden">
+                <h2>🎉 تم إنشاء اللعبة بنجاح!</h2>
+                <div class="game-code">
+                    <p>كود اللعبة:</p>
+                    <div class="code-display" id="gameCodeDisplay"></div>
+                    <button id="copyCodeBtn" class="btn btn-secondary">نسخ الكود</button>
+                </div>
+                <p class="waiting-text">⏳ في انتظار انضمام اللاعبين...</p>
+                <div id="playersList" class="players-list"></div>
+                <button id="startGameBtn" class="btn btn-success hidden">بدء اللعبة</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- صفحة الخوادم -->
+    <div id="serversPage" class="page">
+        <div class="container">
+            <header>
+                <h1>🔍 الخوادم المتاحة</h1>
+                <button id="backToMainFromServersBtn" class="btn btn-secondary">العودة</button>
+            </header>
+
+            <div class="join-game-section">
+                <h2>انضم بلعبة باستخدام الكود</h2>
+                <div class="form-group">
+                    <input type="text" id="joinGameCode" placeholder="أدخل كود اللعبة">
+                    <button id="joinGameBtn" class="btn btn-primary">انضم للعبة</button>
+                </div>
+            </div>
+
+            <div class="servers-list">
+                <h2>الألعاب المتاحة</h2>
+                <div id="availableGames" class="games-grid">
+                    <!-- سيتم ملء هذا القسم ديناميكياً -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- صفحة اللعبة -->
+    <div id="gamePage" class="page">
+        <div class="container">
+            <header>
+                <h1>🎮 لعبة الكأس المائية</h1>
+                <div class="game-info">
+                    <span id="gameNameDisplay"></span>
+                    <span id="currentPlayerTurn"></span>
+                </div>
+            </header>
+
+            <div id="countdown" class="countdown hidden">
+                <h2>اللعبة ستبدأ خلال:</h2>
+                <div class="countdown-number" id="countdownNumber">10</div>
+            </div>
+
+            <div id="gameBoard" class="game-board hidden">
+                <div class="players-container">
+                    <div class="player" id="player1">
+                        <h3 id="player1Name">اللاعب 1</h3>
+                        <div class="cup-container">
+                            <div class="cup" id="cup1">
+                                <div class="water" id="water1"></div>
+                                <div class="cup-label">30 لتر</div>
+                            </div>
+                        </div>
+                        <div class="player-status" id="player1Status">في انتظار الدور</div>
+                    </div>
+
+                    <div class="player" id="player2">
+                        <h3 id="player2Name">اللاعب 2</h3>
+                        <div class="cup-container">
+                            <div class="cup" id="cup2">
+                                <div class="water" id="water2"></div>
+                                <div class="cup-label">30 لتر</div>
+                            </div>
+                        </div>
+                        <div class="player-status" id="player2Status">في انتظار الدور</div>
+                    </div>
+                </div>
+
+                <div class="game-controls">
+                    <div class="dice-container">
+                        <div class="dice" id="dice">
+                            <div class="dice-face" id="diceFace">🎲</div>
+                        </div>
+                        <button id="rollDiceBtn" class="btn btn-primary">رمي الحجر</button>
+                    </div>
+
+                    <div class="game-status" id="gameStatus">دور اللاعب الأول</div>
+                </div>
+            </div>
+
+            <div id="gameResult" class="game-result hidden">
+                <h2 id="winnerText">🎉 مبروك!</h2>
+                <p id="winnerMessage"></p>
+                <button id="playAgainBtn" class="btn btn-primary">لعب مرة أخرى</button>
+                <button id="backToMenuBtn" class="btn btn-secondary">العودة للقائمة</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

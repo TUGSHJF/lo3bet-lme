@@ -1,0 +1,28 @@
+{
+  "name": "water-cup-game",
+  "version": "1.0.0",
+  "description": "لعبة تفاعلية ممتعة للعب مع الأصدقاء - كلاعب يملأ كأسه أولاً يفوز!",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "serve": "npx http-server -p 8000"
+  },
+  "keywords": [
+    "game",
+    "water-cup",
+    "dice",
+    "multiplayer",
+    "arabic",
+    "لعبة",
+    "كأس",
+    "ماء",
+    "نرد"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/YOUR_USERNAME/water-cup-game.git"
+  },
+  "homepage": "https://YOUR_USERNAME.github.io/water-cup-game"
+}
